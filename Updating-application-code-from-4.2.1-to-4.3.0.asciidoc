@@ -201,7 +201,7 @@ If `context` needs to be recreated, this is done by
 Many of the structures internally used by libcoap are no longer exposed to
 applications. Additional functions of the form `coap_X_get_Y()` and
 `coap_X_set_Y()` where `X` is the structure type and `Y` is the variable. Below
-is a non exhaustive set of examples
+is a non exhaustive set of examples,
 
 === coap_pdu_t code variable
 
@@ -297,6 +297,8 @@ Example
 
 == Functions with changed parameters
 
+Some functions have had the parameters updated.  Below are some of the more common ones.
+
 === coap_pdu_init()
 
 The definition of the second parameter has changed from `coap_request_t` to
@@ -322,7 +324,7 @@ addition of `_CODE` in the parameter value.
 
 === coap_get_data()
 
-The definition of the third parameter has been changed to include `const`
+The definition of the third parameter has been changed to be `const`
 
 Example
 ----
