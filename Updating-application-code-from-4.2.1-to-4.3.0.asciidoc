@@ -67,7 +67,8 @@ functions registered by `coap_register_response_handler()` need to be updated.
 Any application functions called by these functions may need to include `const`
 in their calling parameters.  There is a new handler function exit code
 `COAP_RESPONSE_FAIL` (if the response is not liked and needs to be rejected
-with a `RST` packet) or `COAP_RESPONSE_OK`.
+with a `RST` packet) or `COAP_RESPONSE_OK`. Note that `coap_tid_t` has been
+replaced with `coap_mid_t` to reflect the parameter is the message id.
 
 Example
 ----
@@ -95,7 +96,8 @@ If `context` needs to be recreated, this is done by
 The definition of `coap_nack_handler_t` has been updated, so all the functions
 registered by `coap_register_nack_handler()` need to be updated. Any
 application functions called by these functions may need to include `const` in
-their calling parameters.
+their calling parameters. Note that `coap_tid_t` has been replaced with
+`coap_mid_t` to reflect the parameter is the message id.
 
 Example
 ----
@@ -137,7 +139,7 @@ Example
   event_handler(coap_session_t *session,
                 const coap_event_t event) {
 ----
-Note the reversal of the order of the parameters. If `context` needs to be
+Note the reversed order of the parameters. If `context` needs to be
 recreated, this is done by
 ----
   coap_context_t *context = coap_session_get_context(session);
@@ -148,7 +150,8 @@ recreated, this is done by
 The definition of `coap_ping_handler_t` been updated, so all the functions
 registered by `coap_register_ping_handler()` need to be updated. Any
 application functions called by these functions may need to include `const` in
-their calling parameters.
+their calling parameters. Note that `coap_tid_t` has been replaced with
+`coap_mid_t` to reflect the parameter is the message id.
 
 Example
 
@@ -175,7 +178,8 @@ If `context` needs to be recreated, this is done by
 The definition of `coap_pong_handler_t` been updated, so all the functions
 registered by `coap_register_pong_handler()` need to be updated. Any
 application functions called by these functions may need to include `const` in
-their calling parameters.
+their calling parameters. Note that `coap_tid_t` has been replaced with
+`coap_mid_t` to reflect the parameter is the message id.
 
 Example
 ----
@@ -399,8 +403,18 @@ additional response call) and add in the Observe Option into the response pdu.
 This is now added by libcoap, and trying to add in the Observe Option for the
 second time in the call-back handler will throw up a Informational warning.
 
+For the client, there is a new function `coap_cancel_observe()` that can be
+called to cancel an observation on the server. To use it,
+`coap_context_set_block_mode()` has to be called and `coap_send_large()` has to
+be used to send the initial request containing the Observe option.
+
 == Unused function parameters
 
 `UNUSED_PARAM` has been replaced with `COAP_UNUSED`. If `COAP_UNUSED` is used,
 then the definition for `UNUSED_PARAM` can be removed.
 
+== CoAP Message IDs
+
+`coap_tid_t` has been replaced with `coap_mid_t`, as well as `COAP_TID_INVALID`
+has been replaced with `COAP_MID_INVALID`. This is so that the Message ID aligns
+with the definition in RFC7252.
