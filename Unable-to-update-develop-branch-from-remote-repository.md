@@ -35,3 +35,8 @@ git reset --hard upstream/develop
 
 # Now develop branch should be correct
 ````
+
+If you are working with a clone of a fork, you may (after determining that all is OK) want to update the `develop `branch of your fork.  This is done with
+````
+git push origin -f develop
+````
