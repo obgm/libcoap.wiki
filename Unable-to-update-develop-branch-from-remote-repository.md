@@ -42,3 +42,8 @@ If you are working with a clone of a fork, you may (after determining that all i
 ````
 git push origin -f develop
 ````
+It is possible however that this may get rejected if the develop branch of the repository is protected against updates with a message such as
+````
+ ! [remote rejected] develop -> develop (protected branch hook declined)
+````
+In which case you will need to delete branch protection rule for develop (note how it is configured first), do the 'git push origin -f develop' again, and then add back in the branch protection rule (found under Settings -> Branches in github).
