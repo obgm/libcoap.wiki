@@ -4,6 +4,8 @@ If you last updated your `develop` branch at Release 4.3.2 or prior to that, the
 
 If you are getting issues with updating the `develop `branch as the code version is later than Release 4.3.2, then please follow the instructions below to make sure that your `develop `branch is correctly up to date before trying to 'git rebase develop' on any local branches you are working on.
 
+If you have tried a 'git pull upstream develop' and this has created a lot of merge conflicts that you have not resolved, it probably is best to do 'git reset --hard' to get you back to where you started before trying to do the 'git pull upstream develop'.
+
 Your clone copy of github's libcoap will be one of 2 versions.
 1. A clone of the original (usually obgm) github libcoap repository
 2. A clone of a fork of github libcoap which you forked
